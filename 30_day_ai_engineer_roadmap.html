@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Day AI Engineer Roadmap (2026)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #f5f5f3;
+    --bg-card: #ffffff;
+    --text-primary: #1a1a18;
+    --text-secondary: #6b6b66;
+    --text-tertiary: #9e9e99;
+    --border: rgba(0,0,0,0.12);
+    --border-hover: rgba(0,0,0,0.25);
+    --border-card: rgba(0,0,0,0.09);
+    --accent: #1a1a18;
+    --accent-text: #ffffff;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --bg-secondary: #242422;
+      --bg-card: #242422;
+      --text-primary: #f0efe8;
+      --text-secondary: #9e9e99;
+      --text-tertiary: #6b6b66;
+      --border: rgba(255,255,255,0.1);
+      --border-hover: rgba(255,255,255,0.25);
+      --border-card: rgba(255,255,255,0.07);
+      --accent: #f0efe8;
+      --accent-text: #1a1a18;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 2.5rem 0 2rem;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    border: 0.5px solid var(--border);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .goals-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .goal-pill {
+    font-size: 12px;
+    padding: 5px 13px;
+    border-radius: 20px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 0.5px solid var(--border-card);
+  }
+
+  .week-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-secondary);
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+
+  .tab:hover { border-color: var(--border-hover); color: var(--text-primary); }
+  .tab.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+  .week-section { display: none; }
+  .week-section.active { display: block; }
+
+  .week-header {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-tertiary);
+    margin-bottom: 1rem;
+  }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .day-card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border-card);
+    border-radius: var(--radius-lg);
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    box-shadow: var(--shadow);
+  }
+
+  .day-card:hover { border-color: var(--border); }
+  .day-card.expanded { border-color: var(--border-hover); }
+
+  .day-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .day-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .day-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 20px;
+  }
+
+  .expand-hint {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s;
+  }
+
+  .day-card.expanded .expand-hint { color: var(--text-secondary); }
+
+  .day-details {
+    display: none;
+    margin-top: 12px;
+    border-top: 0.5px solid var(--border-card);
+    padding-top: 12px;
+  }
+
+  .day-card.expanded .day-details { display: block; }
+
+  .detail-section { margin-bottom: 10px; }
+
+  .detail-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    margin-bottom: 5px;
+  }
+
+  .detail-item {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    padding: 2px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .detail-item::before {
+    content: '·';
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+    margin-top: 0px;
+  }
+
+  .resources-section { margin-top: 10px; }
+
+  .resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #185FA5;
+    text-decoration: none;
+    margin-right: 10px;
+    margin-top: 4px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .resource-link { color: #85B7EB; }
+  }
+
+  .resource-link:hover { text-decoration: underline; }
+
+  .footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 0.5px solid var(--border-card);
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  @media (max-width: 500px) {
+    .days-grid { grid-template-columns: 1fr; }
+    .week-tabs { gap: 6px; }
+    .tab { padding: 6px 13px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-badge">2026 Edition</div>
+    <h1>🚀 30-Day AI Engineer Roadmap</h1>
+    <p>From AI user → AI builder — with real resources for every day</p>
+  </div>
+
+  <div class="goals-bar">
+    <span class="goal-pill">✅ Master AI tools</span>
+    <span class="goal-pill">✅ Build AI-powered apps</span>
+    <span class="goal-pill">✅ Understand LLMs + RAG + Agents</span>
+    <span class="goal-pill">✅ 10× productivity</span>
+    <span class="goal-pill">✅ Future-proof your skills</span>
+  </div>
+
+  <div class="week-tabs">
+    <button class="tab active" onclick="showWeek(0)">Week 1 — AI tools</button>
+    <button class="tab" onclick="showWeek(1)">Week 2 — AI coding</button>
+    <button class="tab" onclick="showWeek(2)">Week 3 — Build AI apps</button>
+    <button class="tab" onclick="showWeek(3)">Week 4 — Future-proof</button>
+  </div>
+
+  <div id="week-0" class="week-section active">
+    <p class="week-header">Days 1–7 · Master AI tools</p>
+    <div class="days-grid" id="grid-0"></div>
+  </div>
+  <div id="week-1" class="week-section">
+    <p class="week-header">Days 8–14 · AI-powered software engineering</p>
+    <div class="days-grid" id="grid-1"></div>
+  </div>
+  <div id="week-2" class="week-section">
+    <p class="week-header">Days 15–21 · Building real AI applications</p>
+    <div class="days-grid" id="grid-2"></div>
+  </div>
+  <div id="week-3" class="week-section">
+    <p class="week-header">Days 22–30 · Future-proof skills</p>
+    <div class="days-grid" id="grid-3"></div>
+  </div>
+
+  <div class="footer">
+    Tap any card to expand · All resources are free or freemium
+  </div>
+
+</div>
+
+<script>
+const weeks = [
+  [
+    { day:1, title:"ChatGPT foundations", tag:"Tools", tagBg:"#E6F1FB", tagColor:"#0C447C",
+      learn:["Custom instructions & memory","Deep Research mode","Reasoning models (o3)","Prompt structure"],
+      practice:["Summarize a technical article","Build a personal learning plan","Generate interview questions for your target role"],
+      resources:[{label:"OpenAI Help Center",url:"https://help.openai.com"},{label:"Custom Instructions guide",url:"https://openai.com/blog/custom-instructions-for-chatgpt"}]
+    },
+    { day:2, title:"Advanced prompt engineering", tag:"Skills", tagBg:"#EAF3DE", tagColor:"#27500A",
+      learn:["Role prompting","Chain-of-thought (CoT)","Few-shot examples","Structured / JSON output"],
+      practice:["Convert a feature spec into a prompt","Create an interview prep prompt chain"],
+      resources:[{label:"Anthropic Prompt Engineering Guide",url:"https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"},{label:"Prompting Guide (free)",url:"https://www.promptingguide.ai"}]
+    },
+    { day:3, title:"Claude AI", tag:"Tools", tagBg:"#E6F1FB", tagColor:"#0C447C",
+      learn:["200k token context window","Document & code analysis","Extended thinking mode"],
+      practice:["Upload a project folder","Ask Claude to review architecture","Generate docs for an existing codebase"],
+      resources:[{label:"Claude docs",url:"https://docs.anthropic.com"},{label:"Claude Projects",url:"https://claude.ai"}]
+    },
+    { day:4, title:"Perplexity AI", tag:"Research", tagBg:"#FAEEDA", tagColor:"#633806",
+      learn:["AI-powered research with citations","Source validation","Deep Research reports"],
+      practice:["Research Apache Kafka with sources","Compare 3 system design patterns","Validate AI-generated claims"],
+      resources:[{label:"Perplexity.ai",url:"https://perplexity.ai"},{label:"Perplexity Deep Research",url:"https://www.perplexity.ai/hub/blog/introducing-perplexity-deep-research"}]
+    },
+    { day:5, title:"AI for faster learning", tag:"Productivity", tagBg:"#FBEAF0", tagColor:"#72243E",
+      learn:["Compress 10hrs → 2hrs","Socratic learning with AI","Concept explanation laddering"],
+      practice:["Learn Spring Boot fundamentals in 1 session","Master a system design pattern end-to-end"],
+      resources:[{label:"NotebookLM",url:"https://notebooklm.google.com"},{label:"Khanmigo (AI tutor)",url:"https://www.khanacademy.org/khan-labs"}]
+    },
+    { day:6, title:"AI for career growth", tag:"Career", tagBg:"#E1F5EE", tagColor:"#085041",
+      learn:["ATS-optimised resume prompts","LinkedIn headline optimisation","Behavioral interview STAR framework"],
+      practice:["Get AI feedback on your resume","Run a mock technical interview","Prepare 5 STAR stories"],
+      resources:[{label:"Teal (AI resume)",url:"https://www.tealhq.com"},{label:"Interview Warmup",url:"https://grow.google/certificates/interview-warmup/"}]
+    },
+    { day:7, title:"Build: Personal AI study assistant", tag:"Project", tagBg:"#EEEDFE", tagColor:"#3C3489",
+      learn:["Chaining prompts for a workflow","System prompt design","Quiz generation"],
+      practice:["Build a GPT or Claude Project that generates learning plans, explains concepts, and creates quizzes"],
+      resources:[{label:"OpenAI GPT Builder",url:"https://chatgpt.com/gpts/editor"},{label:"Claude Projects",url:"https://claude.ai"}]
+    },
+  ],
+  [
+    { day:8, title:"Cursor IDE basics", tag:"Tools", tagBg:"#E6F1FB", tagColor:"#0C447C",
+      learn:["Agent Mode — full codebase edits","Codebase Chat (@ files)","Inline refactoring"],
+      practice:["Install Cursor","Create a REST API from a single prompt"],
+      resources:[{label:"Cursor docs",url:"https://docs.cursor.com"},{label:"Cursor YouTube",url:"https://www.youtube.com/@cursorai"}]
+    },
+    { day:9, title:"Cursor deep dive", tag:"Tools", tagBg:"#E6F1FB", tagColor:"#0C447C",
+      learn:["Multi-file edits","Test generation",".cursorrules file"],
+      practice:["Build a full todo app — backend + frontend + tests — AI-assisted"],
+      resources:[{label:"Cursor forum",url:"https://forum.cursor.com"},{label:".cursorrules examples",url:"https://github.com/PatrickJS/awesome-cursorrules"}]
+    },
+    { day:10, title:"GitHub Copilot", tag:"Tools", tagBg:"#E6F1FB", tagColor:"#0C447C",
+      learn:["Copilot Chat in VS Code","Inline completions","Test & doc generation"],
+      practice:["Build CRUD APIs using only Copilot","Compare vs Cursor workflow"],
+      resources:[{label:"GitHub Copilot docs",url:"https://docs.github.com/en/copilot"},{label:"Copilot blog",url:"https://github.blog/ai-and-ml/github-copilot/"}]
+    },
+    { day:11, title:"AI debugging", tag:"Skills", tagBg:"#EAF3DE", tagColor:"#27500A",
+      learn:["Error + stack trace analysis","Log pattern recognition","Perf profiling with AI"],
+      practice:["Take a broken open-source repo and fix it with AI","Document every suggestion"],
+      resources:[{label:"Sentry (error tracking)",url:"https://sentry.io"},{label:"Cursor error analysis",url:"https://docs.cursor.com"}]
+    },
+    { day:12, title:"AI code reviews", tag:"Skills", tagBg:"#EAF3DE", tagColor:"#27500A",
+      learn:["Security vulnerability patterns","Performance review","Architecture smell detection"],
+      practice:["Pick a public GitHub repo and run an AI review","Identify 3 real issues"],
+      resources:[{label:"CodeRabbit",url:"https://coderabbit.ai"},{label:"Sourcery",url:"https://sourcery.ai"}]
+    },
+    { day:13, title:"AI-assisted system design", tag:"Skills", tagBg:"#EAF3DE", tagColor:"#27500A",
+      learn:["Prompting for HLD + LLD","Trade-off analysis","Capacity estimation"],
+      practice:["Design Netflix, Uber, WhatsApp using AI","Compare AI designs vs community solutions"],
+      resources:[{label:"System Design Primer",url:"https://github.com/donnemartin/system-design-primer"},{label:"ByteByteGo",url:"https://bytebytego.com"}]
+    },
+    { day:14, title:"Build: AI expense tracker", tag:"Project", tagBg:"#EEEDFE", tagColor:"#3C3489",
+      learn:["Full-stack AI project","OpenAI categorisation API","Chart.js visualisation"],
+      practice:["Build expense tracker with AI categorisation, spending insights, and suggestions"],
+      resources:[{label:"OpenAI API",url:"https://platform.openai.com"},{label:"Supabase (free DB)",url:"https://supabase.com"}]
+    },
+  ],
+  [
+    { day:15, title:"LLM fundamentals", tag:"Theory", tagBg:"#FAEEDA", tagColor:"#633806",
+      learn:["Tokens + tokenisation","Embeddings & vector space","Context windows","Fine-tuning vs RAG","Inference basics"],
+      practice:["Watch Andrej Karpathy's intro video","Tokenise a paragraph manually"],
+      resources:[{label:"Karpathy — LLMs intro (YouTube)",url:"https://www.youtube.com/watch?v=zjkBMFhNj_g"},{label:"HuggingFace NLP course",url:"https://huggingface.co/learn/nlp-course"}]
+    },
+    { day:16, title:"OpenAI API", tag:"Build", tagBg:"#E1F5EE", tagColor:"#085041",
+      learn:["API keys & rate limits","Chat completions endpoint","Streaming responses"],
+      practice:["Build a simple AI chatbot with memory"],
+      resources:[{label:"OpenAI API docs",url:"https://platform.openai.com/docs"},{label:"OpenAI Cookbook",url:"https://cookbook.openai.com"}]
+    },
+    { day:17, title:"Embeddings", tag:"Build", tagBg:"#E1F5EE", tagColor:"#085041",
+      learn:["text-embedding-3-small model","Cosine similarity","Semantic vs keyword search"],
+      practice:["Build a document semantic search app"],
+      resources:[{label:"OpenAI embeddings guide",url:"https://platform.openai.com/docs/guides/embeddings"},{label:"Embedding projector",url:"https://projector.tensorflow.org"}]
+    },
+    { day:18, title:"Vector databases", tag:"Build", tagBg:"#E1F5EE", tagColor:"#085041",
+      learn:["Pinecone","ChromaDB (local)","Weaviate","HNSW indexing basics"],
+      practice:["Store + query 1000 documents with ChromaDB","Build a knowledge base search"],
+      resources:[{label:"ChromaDB docs",url:"https://docs.trychroma.com"},{label:"Pinecone quickstart",url:"https://docs.pinecone.io/guides/get-started/quickstart"}]
+    },
+    { day:19, title:"RAG", tag:"Build", tagBg:"#E1F5EE", tagColor:"#085041",
+      learn:["Chunking strategies","Embedding + retrieval pipeline","Context injection","Re-ranking"],
+      practice:["Build a PDF Q&A system using LangChain + ChromaDB"],
+      resources:[{label:"LangChain RAG tutorial",url:"https://python.langchain.com/docs/tutorials/rag/"},{label:"LlamaIndex docs",url:"https://docs.llamaindex.ai"}]
+    },
+    { day:20, title:"AI agents", tag:"Build", tagBg:"#E1F5EE", tagColor:"#085041",
+      learn:["Tool/function calling","ReAct agent pattern","Planning & memory","Multi-agent basics"],
+      practice:["Build a travel planner agent with web search + calendar tools"],
+      resources:[{label:"LangGraph docs",url:"https://langchain-ai.github.io/langgraph/"},{label:"OpenAI function calling",url:"https://platform.openai.com/docs/guides/function-calling"}]
+    },
+    { day:21, title:"Build: AI interview coach", tag:"Project", tagBg:"#EEEDFE", tagColor:"#3C3489",
+      learn:["Resume parsing (PDF → text)","Multi-turn conversation memory","Feedback generation"],
+      practice:["Build full AI interview coach: resume upload → mock interview → feedback report"],
+      resources:[{label:"Streamlit (fast UI)",url:"https://streamlit.io"},{label:"Anthropic Claude API",url:"https://docs.anthropic.com/en/api/getting-started"}]
+    },
+  ],
+  [
+    { day:22, title:"System design fundamentals", tag:"Core", tagBg:"#F1EFE8", tagColor:"#444441",
+      learn:["Load balancers (L4 vs L7)","SQL vs NoSQL trade-offs","Caching (Redis, CDN)","Message queues (Kafka, SQS)"],
+      practice:["Design a URL shortener end-to-end"],
+      resources:[{label:"System Design Primer",url:"https://github.com/donnemartin/system-design-primer"},{label:"ByteByteGo newsletter",url:"https://bytebytego.com"}]
+    },
+    { day:23, title:"Distributed systems", tag:"Core", tagBg:"#F1EFE8", tagColor:"#444441",
+      learn:["CAP theorem","Eventual vs strong consistency","Replication strategies","Horizontal sharding"],
+      practice:["Explain CAP theorem trade-offs for 3 real systems"],
+      resources:[{label:"Designing Data-Intensive Apps",url:"https://dataintensive.net"},{label:"MIT 6.824 (free lectures)",url:"https://pdos.csail.mit.edu/6.824/"}]
+    },
+    { day:24, title:"Cloud basics (AWS)", tag:"Core", tagBg:"#F1EFE8", tagColor:"#444441",
+      learn:["EC2, S3, RDS","Lambda + API Gateway","IAM & security basics","Cost management"],
+      practice:["Deploy a project to AWS free tier"],
+      resources:[{label:"AWS free tier",url:"https://aws.amazon.com/free"},{label:"AWS Skill Builder (free)",url:"https://skillbuilder.aws"}]
+    },
+    { day:25, title:"Product thinking", tag:"Skills", tagBg:"#EAF3DE", tagColor:"#27500A",
+      learn:["Identifying user pain points","Product metrics (DAU, retention, NPS)","Technical trade-offs as PM decisions"],
+      practice:["Analyse Instagram or Netflix product decisions"],
+      resources:[{label:"Lenny's Newsletter",url:"https://www.lennysnewsletter.com"},{label:"Reforge blog",url:"https://www.reforge.com/blog"}]
+    },
+    { day:26, title:"Technical communication", tag:"Skills", tagBg:"#EAF3DE", tagColor:"#27500A",
+      learn:["Writing clear design docs","Explaining architecture to non-engineers","Presentation frameworks (SCQA)"],
+      practice:["Write a 1-page design doc for one of your projects","Present it via Loom"],
+      resources:[{label:"Google design doc template",url:"https://github.com/nicholasjackson/template-design-doc"},{label:"Loom",url:"https://www.loom.com"}]
+    },
+    { day:27, title:"Automation workflows", tag:"Build", tagBg:"#E1F5EE", tagColor:"#085041",
+      learn:["n8n (self-hosted)","Zapier AI actions","Make (Integromat)","Webhook patterns"],
+      practice:["Build automated pipeline: RSS → AI summary → LinkedIn draft"],
+      resources:[{label:"n8n docs",url:"https://docs.n8n.io"},{label:"n8n AI templates",url:"https://n8n.io/workflows/?categories=AI"}]
+    },
+    { day:28, title:"Portfolio project", tag:"Project", tagBg:"#EEEDFE", tagColor:"#3C3489",
+      learn:["Project scoping","README writing","Demo video best practices"],
+      practice:["Build one: AI Resume Reviewer / AI Coding Coach / AI Study Assistant / AI Travel Planner"],
+      resources:[{label:"GitHub README templates",url:"https://github.com/othneildrew/Best-README-Template"},{label:"Vercel (free deploy)",url:"https://vercel.com"}]
+    },
+    { day:29, title:"Publish everything", tag:"Career", tagBg:"#E1F5EE", tagColor:"#085041",
+      learn:["Writing a technical LinkedIn post","GitHub repo best practices","Portfolio site tips"],
+      practice:["Publish GitHub repo + write a LinkedIn post documenting what you built"],
+      resources:[{label:"Dev.to",url:"https://dev.to"},{label:"Hashnode",url:"https://hashnode.com"}]
+    },
+    { day:30, title:"Final capstone project", tag:"Project", tagBg:"#EEEDFE", tagColor:"#3C3489",
+      learn:["Combining AI + Backend + DB + Deployment","Full project lifecycle"],
+      practice:["Ship a complete AI app: AI + backend API + database + deployment + public URL"],
+      resources:[{label:"Render (free hosting)",url:"https://render.com"},{label:"Railway",url:"https://railway.app"},{label:"Supabase",url:"https://supabase.com"}]
+    },
+  ]
+];
+
+function showWeek(idx) {
+  document.querySelectorAll('.week-section').forEach((s,i) => s.classList.toggle('active', i===idx));
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+}
+
+function toggleCard(card) {
+  card.classList.toggle('expanded');
+  const hint = card.querySelector('.expand-hint');
+  if (card.classList.contains('expanded')) {
+    hint.innerHTML = '<i class="ti ti-chevron-up" style="font-size:12px"></i> collapse';
+  } else {
+    hint.innerHTML = '<i class="ti ti-chevron-down" style="font-size:12px"></i> tap to expand';
+  }
+}
+
+weeks.forEach((week, wi) => {
+  const grid = document.getElementById('grid-' + wi);
+  week.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'day-card';
+    el.onclick = () => toggleCard(el);
+    el.innerHTML = `
+      <div class="day-label">Day ${d.day}</div>
+      <div class="day-title">${d.title}</div>
+      <span class="day-tag" style="background:${d.tagBg};color:${d.tagColor}">${d.tag}</span>
+      <div class="expand-hint"><i class="ti ti-chevron-down" style="font-size:12px"></i> tap to expand</div>
+      <div class="day-details">
+        <div class="detail-section">
+          <div class="detail-label">Learn</div>
+          ${d.learn.map(l => `<div class="detail-item">${l}</div>`).join('')}
+        </div>
+        <div class="detail-section">
+          <div class="detail-label">Practice</div>
+          ${d.practice.map(p => `<div class="detail-item">${p}</div>`).join('')}
+        </div>
+        <div class="resources-section">
+          <div class="detail-label">Resources</div>
+          ${d.resources.map(r => `<a href="${r.url}" class="resource-link" target="_blank" rel="noopener"><i class="ti ti-external-link" style="font-size:12px"></i>${r.label}</a>`).join('')}
+        </div>
+      </div>
+    `;
+    grid.appendChild(el);
+  });
+});
+</script>
+</body>
+</html>
